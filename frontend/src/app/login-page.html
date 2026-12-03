@@ -1,0 +1,96 @@
+<main class="login-layout">
+  <section class="story-panel">
+    <a class="brand" routerLink="/login" aria-label="PawCare home">
+      <span class="brand-mark"><span></span><span></span><span></span><span></span><i></i></span>
+      <span>pawcare</span>
+    </a>
+    <div class="story-copy">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> A calmer way to care</span>
+      <h1>Better care<br>starts <em>together.</em></h1>
+      <p>Every patient, appointment, and little tail wag — all in one place.</p>
+    </div>
+    <div class="story-photo" role="img" aria-label="A veterinarian caring for a dog">
+      <div class="photo-caption"><span class="caption-icon">✳</span><span><strong>Care that feels personal</strong><small>For every paw, whisker &amp; woof.</small></span></div>
+    </div>
+    <div class="story-footer"><span>Made for the people who care.</span><span>© 2026 PawCare</span></div>
+  </section>
+
+  <section class="form-panel">
+    <div class="login-card">
+      <div class="mobile-brand brand">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span><i></i></span>
+        <span>pawcare</span>
+      </div>
+      <span class="eyebrow">{{ mode() === 'register' ? 'JOIN PAWCARE' : 'WELCOME TO PAWCARE' }}</span>
+      <h2>{{ mode() === 'register' ? 'Create your account' : 'Good to see you' }}</h2>
+      <p class="form-intro">
+        {{ mode() === 'register' ? 'Set up your veterinarian practice account.' : 'Sign in to your practice workspace.' }}
+      </p>
+
+      @if (googleLoginEnabled()) {
+        <a class="google-button" [href]="googleLoginUrl">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z" transform="translate(0 5)"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94a11.05 11.05 0 0 1-4.8 7.25l7.73 6C44.38 38.13 47 31.95 47 24.55Z" transform="translate(0 -1)"/>
+            <path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.2a23.95 23.95 0 0 0 0 21.58l7.98-6.2Z" transform="translate(0 1)"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.2C6.51 42.62 14.62 48 24 48Z" transform="translate(0 -1)"/>
+          </svg>
+          {{ mode() === 'register' ? 'Sign up with Google' : 'Continue with Google' }}
+          <span class="button-arrow">→</span>
+        </a>
+      }
+
+      @if (googleLoginEnabled()) {
+        <div class="divider"><span></span><small>{{ mode() === 'register' ? 'OR CREATE WITH EMAIL' : 'OR SIGN IN WITH EMAIL' }}</small><span></span></div>
+      }
+
+      @if (registrationComplete()) {
+        <div class="registration-success">
+          <p class="form-alert success-alert" role="status">{{ registrationMessage() }}</p>
+          @if (verificationUrl()) {
+            <p class="verification-hint">Open the local verification link to activate your account.</p>
+            <a class="verification-link" [href]="verificationUrl()">Verify email →</a>
+          } @else {
+            <p class="verification-hint">We sent a verification link to <strong>{{ registeredEmail() }}</strong>. Verify your email before signing in.</p>
+          }
+          <button class="email-submit" type="button" (click)="backToSignIn()">Back to sign in</button>
+        </div>
+      } @else {
+        <form class="email-form" (ngSubmit)="submit()">
+          @if (mode() === 'register') {
+            <label>
+              Full name
+              <input name="name" type="text" autocomplete="name" [ngModel]="name()" (ngModelChange)="name.set($event)" placeholder="Dr. Alex Morgan" required maxlength="100">
+            </label>
+          }
+          <label>
+            Email address
+            <input name="email" type="email" autocomplete="email" [ngModel]="email()" (ngModelChange)="email.set($event)" placeholder="you@yourclinic.com" required maxlength="254">
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" [attr.autocomplete]="mode() === 'register' ? 'new-password' : 'current-password'" [ngModel]="password()" (ngModelChange)="password.set($event)" [attr.minlength]="mode() === 'register' ? 12 : null" placeholder="Enter your password" required maxlength="128">
+            @if (mode() === 'register') { <small class="password-hint">Use at least 12 characters.</small> }
+          </label>
+          @if (error()) { <p class="form-alert error-alert" role="alert">{{ error() }}</p> }
+          <button class="email-submit" type="submit" [disabled]="loading()">
+            {{ loading() ? 'Please wait…' : mode() === 'register' ? 'Create account' : 'Sign in' }}
+            <span>→</span>
+          </button>
+        </form>
+      }
+
+      <p class="terms">
+        {{ mode() === 'register' ? 'By creating an account, you agree to our' : 'By continuing, you agree to our' }}
+        <a href="#">Terms of service</a> and <a href="#">Privacy policy</a>.
+      </p>
+    </div>
+    <div class="form-bottom">
+      <button class="mode-toggle" type="button" [disabled]="loading()" (click)="toggleMode()">
+        {{ mode() === 'register' ? 'Already have an account? Sign in' : 'New to PawCare? Create an account' }}
+      </button>
+      <span class="support-divider">·</span>
+      <a href="mailto:support@pawcare.example">Contact support <span>↗</span></a>
+    </div>
+  </section>
+</main>

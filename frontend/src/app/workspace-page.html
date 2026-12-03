@@ -1,0 +1,190 @@
+<div class="workspace">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/dashboard" aria-label="PawCare overview">
+      <span class="brand-mark"><span></span><span></span><span></span><span></span><i></i></span>
+      <span>pawcare</span>
+    </a>
+    <div class="clinic-switcher">
+      <span class="clinic-avatar">G</span>
+      <span class="clinic-name"><strong>Greenwood Vet</strong><small>Clinic workspace</small></span>
+      <span class="switcher-caret">⌄</span>
+    </div>
+    <span class="nav-caption">WORKSPACE</span>
+    <nav class="main-nav" aria-label="Main navigation">
+      @for (item of navigation; track item.key) {
+        <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <span class="nav-icon">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
+          @if (item.badge) { <span class="nav-badge">{{ item.badge }}</span> }
+        </a>
+      }
+    </nav>
+    <div class="sidebar-bottom">
+      <a class="help-link" href="mailto:support@pawcare.example"><span class="help-icon">?</span> Help &amp; support <span class="external">↗</span></a>
+      <div class="profile">
+        <div class="profile-avatar">{{ profileInitials() }}</div>
+        <span class="profile-info"><strong>{{ profileName() }}</strong><small>{{ profileRole() }}</small></span>
+        <button class="more-button" type="button" aria-label="Sign out" (click)="logout()">···</button>
+      </div>
+      @if (logoutError()) { <p class="logout-error" role="alert">{{ logoutError() }}</p> }
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" type="button" aria-label="Open navigation">☰</button>
+      <div class="breadcrumb"><span>Greenwood Vet</span><span class="crumb-separator">/</span><strong>{{ pageKey() === 'dashboard' ? 'Overview' : currentPage()?.title }}</strong></div>
+      <div class="topbar-actions">
+        <span class="date-label">{{ today }}</span>
+        <button class="icon-button notification-button" type="button" aria-label="Notifications">♧<i></i></button>
+        <div class="top-avatar">{{ profileInitials() }}</div>
+      </div>
+    </header>
+
+    <section class="content">
+      @if (pageKey() === 'dashboard') {
+        <div class="page-heading dashboard-heading">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> {{ today.toUpperCase() }}</span>
+            <h1>Good morning, {{ greetingName() }} <span class="wave">✳</span></h1>
+            <p>Here’s what’s happening at your practice today.</p>
+          </div>
+          <button class="primary-button" type="button" routerLink="/appointments"><span>＋</span> New appointment</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top"><span>Appointments today</span><span class="stat-icon mint">◷</span></div>
+            <div class="stat-value">12 <span class="stat-note">of 16 slots</span></div>
+            <div class="stat-bottom"><span class="trend up">↗ 8.2%</span><span>vs. last week</span></div>
+            <div class="progress-track"><span style="width: 75%"></span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Patients seen</span><span class="stat-icon lavender">♡</span></div>
+            <div class="stat-value">08 <span class="stat-note">so far today</span></div>
+            <div class="stat-bottom"><span class="trend up">↗ 12.5%</span><span>vs. last week</span></div>
+            <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Revenue this month</span><span class="stat-icon peach">＄</span></div>
+            <div class="stat-value">$8,420<span class="stat-cents">.50</span></div>
+            <div class="stat-bottom"><span class="trend up">↗ 6.4%</span><span>vs. last month</span></div>
+            <div class="mini-bars revenue-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Needs your attention</span><span class="stat-icon yellow">!</span></div>
+            <div class="stat-value">03 <span class="stat-note">items to review</span></div>
+            <div class="stat-bottom attention-links"><a routerLink="/billing">2 unpaid invoices</a><a routerLink="/inventory">1 low stock item</a></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel appointments-panel">
+            <div class="panel-heading">
+              <div><h2>Today’s appointments</h2><p>Your schedule at a glance</p></div>
+              <a class="text-link" routerLink="/appointments">View calendar <span>→</span></a>
+            </div>
+            <div class="appointment-list">
+              <div class="appointment-row">
+                <span class="appointment-time">09:30<small>AM</small></span><span class="timeline-dot mint-dot"></span><span class="pet-avatar pet-gold">M</span>
+                <span class="appointment-info"><strong>Milo Parker <span class="pet-type">· Dog</span></strong><small>Annual wellness exam · Dr. Sarah Chen</small></span><span class="appointment-state checked">Checked in</span>
+              </div>
+              <div class="appointment-row">
+                <span class="appointment-time">10:15<small>AM</small></span><span class="timeline-dot purple-dot"></span><span class="pet-avatar pet-lilac">L</span>
+                <span class="appointment-info"><strong>Luna Chen <span class="pet-type">· Cat</span></strong><small>Vaccination · Dr. Sarah Chen</small></span><span class="appointment-state confirmed">Confirmed</span>
+              </div>
+              <div class="appointment-row">
+                <span class="appointment-time">11:00<small>AM</small></span><span class="timeline-dot yellow-dot"></span><span class="pet-avatar pet-peach">B</span>
+                <span class="appointment-info"><strong>Biscuit Johnson <span class="pet-type">· Dog</span></strong><small>Dental cleaning · Dr. Alex Rivera</small></span><span class="appointment-state confirmed">Confirmed</span>
+              </div>
+              <div class="appointment-row">
+                <span class="appointment-time">01:30<small>PM</small></span><span class="timeline-dot rose-dot"></span><span class="pet-avatar pet-rose">C</span>
+                <span class="appointment-info"><strong>Cleo Williams <span class="pet-type">· Cat</span></strong><small>Follow-up · Dr. Alex Rivera</small></span><span class="appointment-state follow-up">Follow-up</span>
+              </div>
+            </div>
+            <a class="mobile-view-link" routerLink="/appointments">View all appointments →</a>
+          </section>
+
+          <section class="panel activity-panel">
+            <div class="panel-heading"><div><h2>Practice pulse</h2><p>A little snapshot of your month</p></div><button class="period-button" type="button">This month⌄</button></div>
+            <div class="chart-summary"><strong>$8,420</strong><span class="trend up">↗ 6.4%</span><small>Revenue collected</small></div>
+            <div class="chart">
+              <div class="chart-y-labels"><span>$10k</span><span>$7.5k</span><span>$5k</span><span>$2.5k</span><span>$0</span></div>
+              <svg viewBox="0 0 360 142" preserveAspectRatio="none" role="img" aria-label="Revenue trend chart">
+                <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#83b79b" stop-opacity=".24"/><stop offset="1" stop-color="#83b79b" stop-opacity="0"/></linearGradient></defs>
+                <path class="chart-fill" d="M0 105 C18 95 23 98 37 88 S61 81 74 92 S97 91 111 71 S135 81 148 65 S172 68 185 50 S209 70 222 61 S246 45 259 54 S283 34 296 43 S321 23 334 30 S349 17 360 20 V142 H0Z"/>
+                <path class="chart-line" d="M0 105 C18 95 23 98 37 88 S61 81 74 92 S97 91 111 71 S135 81 148 65 S172 68 185 50 S209 70 222 61 S246 45 259 54 S283 34 296 43 S321 23 334 30 S349 17 360 20"/>
+                <circle cx="296" cy="43" r="4" class="chart-point"/>
+              </svg>
+              <div class="chart-x-labels"><span>Dec 1</span><span>Dec 5</span><span>Dec 10</span><span>Dec 14</span><span>Dec 19</span><span>Dec 24</span><span>Dec 31</span></div>
+            </div>
+            <div class="chart-footer"><span><i></i> This month</span><span><i></i> Last month</span><a routerLink="/reports">Full report ↗</a></div>
+          </section>
+        </div>
+
+        <div class="bottom-grid">
+          <section class="panel reminders-panel">
+            <div class="panel-heading"><div><h2>Follow-ups to remember</h2><p>Little things that make a big difference</p></div><a class="text-link" routerLink="/patients">See all <span>→</span></a></div>
+            <div class="reminder-row"><span class="reminder-icon reminder-yellow">♡</span><span><strong>Archie Brown</strong><small>Booster vaccine due · 3 days overdue</small></span><button aria-label="View Archie Brown">→</button></div>
+            <div class="reminder-row"><span class="reminder-icon reminder-blue">✉</span><span><strong>Nala Thompson</strong><small>Post-surgery check-in · Today</small></span><button aria-label="View Nala Thompson">→</button></div>
+            <div class="reminder-row"><span class="reminder-icon reminder-green">◷</span><span><strong>Oliver Davis</strong><small>Annual wellness reminder · Mar 18</small></span><button aria-label="View Oliver Davis">→</button></div>
+          </section>
+          <section class="tip-card">
+            <div class="tip-bloom">✳</div><span class="eyebrow">A LITTLE PAWCARE TIP</span><h2>Make room for<br>the good stuff.</h2><p>Save 5 minutes between visits to update patient notes. Your future self will thank you.</p><span class="tip-decoration">✿</span>
+          </section>
+        </div>
+      } @else {
+        <div class="page-heading">
+          <div><span class="eyebrow"><span class="eyebrow-dot"></span> GREENWOOD VET</span><h1>{{ currentPage()?.title }}</h1><p>{{ currentPage()?.subtitle }}</p></div>
+          <button class="primary-button" type="button" (click)="openCreate()"><span>＋</span>{{ currentPage()?.action }}</button>
+        </div>
+
+        <section class="panel data-panel">
+          @if (dataError()) { <p class="data-error" role="alert">{{ dataError() }}</p> }
+          <div class="data-toolbar">
+            <div class="data-summary"><strong>{{ visibleRows().length }}</strong><span> records</span></div>
+            <label class="search-box"><span>⌕</span><input type="search" placeholder="Search..." [value]="search()" (input)="search.set($any($event.target).value)"><kbd>⌘ K</kbd></label>
+            <button class="filter-button" type="button">☷ <span>Filter</span></button>
+            <button class="filter-button" type="button">⇅ <span>Sort</span></button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>@for (column of currentPage()?.columns; track column) { <th>{{ column }}</th> }<th aria-label="Actions"></th></tr></thead>
+              <tbody>
+                @for (row of visibleRows(); track $index) {
+                  <tr>
+                    <td><div class="row-title"><span class="table-avatar {{ pageKey() }}">{{ row.name.slice(0, 1) }}</span><span><strong>{{ row.name }}</strong><small>{{ row.detail }}</small></span></div></td>
+                    <td>{{ row.detail }}</td>
+                    <td>{{ row.status }}</td>
+                    <td><span class="status-pill" [class]="row.meta.toLowerCase().replace(' ', '-')">{{ row.meta }}</span></td>
+                    <td><button class="row-menu" type="button" [attr.aria-label]="'Delete ' + row.name" (click)="deleteRecord(row)">×</button></td>
+                  </tr>
+                } @empty {
+                  <tr><td class="empty-state" colspan="5">No matching records yet.</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span>Showing <strong>{{ visibleRows().length }}</strong> of {{ rows()[pageKey()]?.length ?? 0 }} records</span><div><button type="button" disabled>← Previous</button><button type="button">Next →</button></div></div>
+        </section>
+      }
+    </section>
+  </main>
+</div>
+
+@if (showModal()) {
+  <div class="modal-backdrop" (click)="showModal.set(false)" (keydown.escape)="showModal.set(false)">
+    <section class="create-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" (click)="$event.stopPropagation()">
+      <button class="modal-close" type="button" aria-label="Close dialog" (click)="showModal.set(false)">×</button>
+      <span class="eyebrow"><span class="eyebrow-dot"></span> GREENWOOD VET</span>
+      <h2 id="modal-title">{{ currentPage()?.action }}</h2>
+      <p>Add a new item to your practice workspace.</p>
+      <form (ngSubmit)="saveRecord()">
+        <label>Name<input name="name" [ngModel]="newName()" (ngModelChange)="newName.set($event)" placeholder="Enter a name" required></label>
+        <label>Details<input name="detail" [ngModel]="newDetail()" (ngModelChange)="newDetail.set($event)" placeholder="Add a short description"></label>
+        @if (saveError()) { <span class="form-error">{{ saveError() }}</span> }
+        <div class="modal-actions"><button class="secondary-button" type="button" (click)="showModal.set(false)">Cancel</button><button class="primary-button" type="submit">Save changes</button></div>
+      </form>
+    </section>
+  </div>
+}

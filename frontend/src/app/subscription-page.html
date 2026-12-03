@@ -1,0 +1,20 @@
+<main class="subscription-layout">
+  <a class="brand" routerLink="/login"><span class="brand-mark"><span></span><span></span><span></span><span></span><i></i></span><span>pawcare</span></a>
+  <section class="subscription-card">
+    <div class="subscription-icon">✳</div>
+    <span class="eyebrow">YOUR PRACTICE, ALL IN ONE PLACE</span>
+    <h1>One last step to<br><em>get started.</em></h1>
+    <p>Your veterinary workspace is ready. Activate your monthly subscription to access appointments, patient records, billing, and more.</p>
+    <ul>
+      <li><span>✓</span> Unlimited patient and owner records</li>
+      <li><span>✓</span> Appointments, notes, and visit history</li>
+      <li><span>✓</span> Secure billing powered by Stripe</li>
+    </ul>
+    <button class="subscribe-button" type="button" [disabled]="loading()" (click)="subscribe()">
+      {{ loading() ? 'Opening secure checkout…' : 'Continue to secure checkout' }} <span>→</span>
+    </button>
+    @if (error()) { <p class="error-message" role="alert">{{ error() }}</p> }
+    <small class="secure-note"><span>⌑</span> Payments are securely processed by Stripe</small>
+  </section>
+  <p class="support-note">Need help? <a href="mailto:support@pawcare.example">Contact your practice administrator</a></p>
+</main>

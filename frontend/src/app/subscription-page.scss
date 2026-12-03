@@ -1,0 +1,228 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 18% 18%, rgb(208 226 204 / 43%), transparent 34%),
+    radial-gradient(ellipse at 83% 75%, rgb(228 237 225 / 72%), transparent 35%),
+    #f6f7f4;
+}
+
+.subscription-layout {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 20px 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  color: #234537;
+  font: 800 23px/1 'Manrope', sans-serif;
+  letter-spacing: -1.3px;
+}
+
+.brand-mark {
+  position: relative;
+  display: grid;
+  width: 29px;
+  height: 29px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  transform: rotate(-8deg);
+}
+
+.brand-mark span { border-radius: 9px 9px 7px 7px; background: #8ebba0; }
+.brand-mark span:nth-child(2), .brand-mark span:nth-child(3) { background: #b6d2b2; }
+.brand-mark i { position: absolute; right: 3px; bottom: 3px; width: 6px; height: 6px; border-radius: 50%; background: #f6f7f4; }
+
+.subscription-card {
+  width: min(100%, 470px);
+  margin: auto;
+  padding: 38px 42px 32px;
+  border: 1px solid #e6ebe4;
+  border-radius: 17px;
+  background: rgb(255 255 255 / 90%);
+  box-shadow: 0 20px 60px rgb(34 61 43 / 9%);
+}
+
+.subscription-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 25px;
+  place-items: center;
+  border-radius: 14px;
+  color: #517b5d;
+  background: #edf5eb;
+  font-size: 24px;
+}
+
+.eyebrow {
+  color: #7e9281;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+h1 {
+  margin: 13px 0 11px;
+  color: #26372d;
+  font: 700 33px/1.18 'Manrope', sans-serif;
+  letter-spacing: -1.6px;
+}
+
+h1 em { color: #729474; font-style: normal; }
+
+.subscription-card > p {
+  color: #7d8981;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+ul {
+  display: grid;
+  gap: 13px;
+  margin: 23px 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #536158;
+  font-size: 11px;
+}
+
+li span {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  place-items: center;
+  border-radius: 50%;
+  color: #4a8059;
+  background: #edf5ec;
+  font-size: 11px;
+}
+
+.subscribe-button {
+  display: flex;
+  width: 100%;
+  height: 47px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: #3e6e52;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 130ms ease;
+}
+
+.subscribe-button:hover:not(:disabled) { background: #315b43; }
+.subscribe-button:disabled { cursor: wait; opacity: .7; }
+.subscribe-button span { font-size: 16px; }
+
+.secure-note {
+  display: block;
+  margin-top: 16px;
+  color: #919b93;
+  font-size: 9px;
+  text-align: center;
+}
+
+.secure-note span { margin-right: 4px; color: #748c78; font-size: 14px; vertical-align: -1px; }
+.error-message { margin-top: 13px; color: #b14c42 !important; font-size: 10px !important; }
+.support-note { margin: 0; color: #87938a; font-size: 10px; text-align: center; }
+.support-note a { color: #4d7657; font-weight: 600; }
+
+@media (max-width: 520px) {
+  .subscription-layout { padding: 24px 14px 18px; }
+  .subscription-card { padding: 30px 24px 25px; }
+  h1 { font-size: 30px; }
+}
+
+:host {
+  color: #302544;
+  background:
+    radial-gradient(ellipse at 18% 18%, rgb(222 212 250 / 65%), transparent 34%),
+    radial-gradient(ellipse at 83% 75%, rgb(239 233 253 / 85%), transparent 35%),
+    #fbfaff;
+  font-size: 16px;
+}
+
+.brand {
+  color: #6245a0;
+}
+
+.brand-mark span {
+  background: #8d70d5;
+}
+
+.brand-mark span:nth-child(2),
+.brand-mark span:nth-child(3) {
+  background: #c5b7ed;
+}
+
+.subscription-card {
+  border-color: #e7e0f5;
+  box-shadow: 0 20px 60px rgb(75 48 129 / 10%);
+}
+
+.subscription-icon,
+li span {
+  color: #6544ad;
+  background: #f1ecfb;
+}
+
+.eyebrow,
+.support-note a {
+  color: #7658b4;
+}
+
+h1 {
+  font-size: 38px;
+}
+
+h1 em {
+  color: #7658b4;
+}
+
+.subscription-card > p,
+li,
+.support-note {
+  font-size: 15px;
+}
+
+.subscribe-button {
+  min-height: 54px;
+  color: #fff;
+  background: #6846b5;
+  font-size: 16px;
+}
+
+.subscribe-button:hover:not(:disabled) {
+  background: #553596;
+}
+
+.secure-note {
+  color: #746b81;
+  font-size: 14px;
+}
+
+.error-message {
+  font-size: 14px !important;
+}
+
+@media (max-width: 520px) {
+  h1 {
+    font-size: 34px;
+  }
+}
